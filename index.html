@@ -204,6 +204,30 @@ h2::after { /* trait de plume sous le titre */
 .specimen .text { padding: 0 6px; }
 .specimen p { margin: 10px 0 0; font-size: 0.99rem; line-height: 1.5; }
 
+/* ---------- expéditions en cours ---------- */
+.expeditions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 3.4vw, 36px) clamp(20px, 3vw, 32px); }
+.expedition { position: relative; transform: rotate(var(--r, -0.5deg)); }
+.expedition:nth-child(2) { --r: 0.6deg; } .expedition:nth-child(3) { --r: 0.4deg; } .expedition:nth-child(4) { --r: -0.7deg; }
+.expedition a {
+  display: flex; flex-direction: column; height: 100%; box-sizing: border-box;
+  background: var(--card); color: var(--ink); text-decoration: none;
+  padding: 22px clamp(18px, 2.4vw, 26px) 18px;
+  box-shadow: 0 12px 20px -14px var(--shadow), 0 1px 3px rgba(0, 0, 0, 0.16);
+  transition: box-shadow 0.15s ease;
+}
+.expedition a:hover, .expedition a:focus-visible { box-shadow: 0 16px 26px -14px var(--shadow), 0 0 0 2px var(--sea); outline: none; }
+.expedition .tape { top: -12px; left: 50%; width: 76px; height: 22px; transform: translateX(-50%) rotate(var(--t, -3deg)); }
+.expedition:nth-child(even) .tape { --t: 4deg; }
+.expedition h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; margin: 4px 0 0; }
+.expedition .hand-kind, .expedition .latin { display: block; }
+.expedition p { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; }
+.expedition .go { margin-top: auto; padding-top: 14px; font-family: var(--f-label); font-size: 1rem; color: var(--sea); }
+.expedition a:hover .go { text-decoration: underline; text-underline-offset: 3px; }
+.stamp {
+  position: absolute; top: 16px; right: 16px; font-family: var(--f-label); font-size: 0.85rem; line-height: 1.3;
+  color: var(--rust); border: 1.5px solid var(--rust); border-radius: 2px; padding: 1px 8px; transform: rotate(5deg);
+}
+
 /* ---------- fin ---------- */
 .end .content { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 22px 32px; }
 .end h2 { margin-bottom: 14px; }
@@ -243,6 +267,7 @@ h2::after { /* trait de plume sous le titre */
   .year { font-size: 1.5rem; }
   .talk::after { left: calc(16px - var(--pad) - 18px - 8px); top: 5px; }
   .specimens { grid-template-columns: minmax(0, 1fr); }
+  .expeditions { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 821px) and (max-width: 980px) { .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -284,6 +309,57 @@ h2::after { /* trait de plume sous le titre */
         <img src="assets/portrait.webp" alt="Portrait de Morgan Guillaudeux, souriant, mains jointes" width="800" height="800">
         <figcaption><span class="fr">l'explorateur, au sec</span><span class="en">the explorer, on dry land</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- EXPÉDITIONS -->
+  <section class="entry" id="expeditions" aria-labelledby="t-exp">
+    <div class="aside-label" aria-hidden="true"><span><span class="fr">expéditions en cours</span><span class="en">ongoing expeditions</span></span></div>
+    <div class="content">
+      <h2 id="t-exp"><span class="fr">Mes expéditions</span><span class="en">My expeditions</span></h2>
+      <ul class="expeditions">
+      <li class="expedition">
+        <a href="https://mguillaudeux.github.io/tableau-noir/">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="hand-kind"><span class="fr">au bord du terrain</span><span class="en">on the touchline</span></span>
+          <h3>Tableau noir</h3>
+          <span class="latin">Creta tactica</span>
+          <p><span class="fr">L'analyse tactique du foot, à la craie. Chaque enquête part d'une question de fan et y répond avec des données ouvertes.</span><span class="en">Football tactics, in chalk. Each investigation starts from a fan's question and answers it with open data.</span></p>
+          <span class="go"><span class="fr">Ouvrir le tableau</span><span class="en">Open the board</span> <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      <li class="expedition">
+        <a href="https://mguillaudeux.github.io/re-identify-me">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="hand-kind"><span class="fr">sur la banquise</span><span class="en">on the ice floe</span></span>
+          <h3>Re-identify me!</h3>
+          <span class="latin">Phoca revelata</span>
+          <p><span class="fr">Un jeu d'enquête sur une colonie de phoques (fictive) : pourquoi retirer le nom ne suffit pas à rendre anonyme.</span><span class="en">An investigation game on a (fictional) seal colony: why removing a name isn't enough to make data anonymous.</span></p>
+          <span class="go"><span class="fr">Mener l'enquête</span><span class="en">Start the investigation</span> <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      <li class="expedition">
+        <a href="https://mguillaudeux.github.io/find-your-earth-sandwich-bro/">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="hand-kind"><span class="fr">aux antipodes</span><span class="en">at the antipodes</span></span>
+          <h3>Find your earth sandwich bro</h3>
+          <span class="latin">Panis antipodalis</span>
+          <p><span class="fr">Pose une tranche de pain face contre terre : le site trouve où, de l'autre côté de la planète, ton <i>sandwich bro</i> doit poser la sienne.</span><span class="en">Lay a slice of bread face down: the site finds where, on the other side of the planet, your <i>sandwich bro</i> must lay theirs.</span></p>
+          <span class="go"><span class="fr">Faire le sandwich</span><span class="en">Make the sandwich</span> <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      <li class="expedition">
+        <a href="https://github.com/mguillaudeux/synthedex">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="stamp"><span class="fr">en chantier</span><span class="en">in progress</span></span>
+          <span class="hand-kind"><span class="fr">au laboratoire</span><span class="en">in the lab</span></span>
+          <h3>Synthédex</h3>
+          <span class="latin">Simulacrum catalogi</span>
+          <p><span class="fr">Un Pokédex synthétique pour comprendre les données synthétiques : de faux Pokémon crédibles sont-ils utiles, et sont-ils sûrs ?</span><span class="en">A synthetic Pokédex to understand synthetic data: are believable fake Pokémon useful, and are they safe?</span></p>
+          <span class="go"><span class="fr">Suivre le chantier</span><span class="en">Follow the build</span> <span aria-hidden="true">↗</span></span>
+        </a>
+      </li>
+      </ul>
     </div>
   </section>
 
@@ -528,7 +604,7 @@ h2::after { /* trait de plume sous le titre */
     </div>
   </section>
 </main>
-<p class="colophon"><span class="fr">Dernière mise à jour : octobre 2026</span><span class="en">Last updated: October 2026</span></p>
+<p class="colophon"><span class="fr">Dernière mise à jour : novembre 2026</span><span class="en">Last updated: November 2026</span></p>
 
 <script>
 (function () {
