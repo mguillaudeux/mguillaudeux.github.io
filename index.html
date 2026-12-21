@@ -208,6 +208,8 @@ h2::after { /* trait de plume sous le titre */
 .specimen p { margin: 10px 0 0; font-size: 0.99rem; line-height: 1.5; }
 
 /* ---------- expéditions : des lignes, comme les publications ---------- */
+.exp-map { margin: -4px 0 20px; }
+.exp-map img { display: block; width: 100%; height: auto; }
 .exp-lede { margin: -6px 0 26px; max-width: 62ch; font-family: var(--f-hand); font-weight: 500; font-size: 1.35rem; line-height: 1.35; color: var(--pencil); }
 .expe .spot { font-family: var(--f-hand); font-weight: 500; font-size: 1.3rem; line-height: 1.1; color: var(--sea); text-align: right; padding: 6px 4px 0 0; }
 .expe h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.65rem; line-height: 1.15; margin: 0; }
@@ -259,6 +261,7 @@ h2::after { /* trait de plume sous le titre */
   .polaroid { transition: transform 0.35s ease; }
   .polaroid:hover { transform: rotate(0.6deg) scale(1.015); }
 }
+@media (max-width: 600px) { .exp-map-row { display: none; } }
 </style>
 </head>
 <body>
@@ -304,6 +307,10 @@ h2::after { /* trait de plume sous le titre */
         <div class="aside-label" aria-hidden="true"><span><span class="fr">expéditions en cours</span><span class="en">ongoing expeditions</span></span></div>
         <h2 id="t-exp"><span class="fr">Mes expéditions</span><span class="en">My expeditions</span></h2>
       </div>
+      <div class="row exp-map-row"><div></div><figure class="exp-map">
+        <img class="fr" src="assets/carte-expeditions-fr.webp" width="1600" height="1000" loading="lazy" alt="Carte marine dessinée à la plume : depuis Rennes, port d'attache, quatre routes mènent à quatre îles. Une île en forme de terrain de foot (Tableau noir), une banquise couverte de phoques identiques dont un seul, en rouille, est démasqué (Re-identify me!), une île couverte de points et de leurs chimères (Synthédex), et un globe traversé entre deux tranches de pain aux antipodes (Find your earth sandwich bro).">
+        <img class="en" src="assets/carte-expeditions-en.webp" width="1600" height="1000" loading="lazy" alt="Pen-and-ink nautical chart: from Rennes, the home port, four routes lead to four islands. A football-pitch island (Tableau noir), an ice floe of identical seals with a single rust one unmasked (Re-identify me!), an island of dots and their chimeras (Synthédex), and a globe crossed between two slices of bread at the antipodes (Find your earth sandwich bro).">
+      </figure></div>
       <div class="row"><div></div><p class="exp-lede"><span class="fr">Le principe : prendre une notion de stats ou de vie privée, et l'expliquer à travers une chose que j'aime. Mes références ne parlent pas à tout le monde, mais c'est mon carnet.</span><span class="en">The idea: take a statistics or privacy concept and explain it through something I love. My references won't speak to everyone, but it's my notebook.</span></p></div>
       <div class="rows">
       <article class="row expe">

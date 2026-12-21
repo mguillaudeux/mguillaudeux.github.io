@@ -62,6 +62,7 @@ Les chiffres sont en style ancien (`font-variant-numeric: oldstyle-nums`).
 - **Le jalon d'escale** : un losange bleu marine sur la ligne de marge, plein pour la plus récente, vide pour les autres.
 - **La fiche de spécimen** : carton clair, croquis à l'encre, scotch en haut, un lieu manuscrit, un nom, un nom latin inventé, deux phrases. Inclinaisons de −0,8° à +0,9°.
 - **Le polaroid** : seule photo du carnet, carrée, légèrement sépia, inclinée de 3°, avec une légende manuscrite.
+- **La carte des expéditions** : une carte marine à la plume, dessinée directement sur la page (fond transparent, pas de fiche). Rennes est le port d'attache, chaque projet est une île dont la forme raconte le sujet. La rouille n'y marque que l'exception (le phoque démasqué, le trajet des antipodes). Masquée sous 600 px, où elle deviendrait illisible. Elle est générée par `docs/da/carte/carte.py` (version page : `fr transparent <sortie> web`), qui suit la philosophie `docs/da/carte/hydrographie-tendre.md`. Un nouveau projet publié devient une nouvelle île.
 
 ### Échelle des inclinaisons
 

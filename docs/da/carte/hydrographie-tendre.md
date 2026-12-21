@@ -1,0 +1,11 @@
+# Hydrographie tendre
+
+Une carte marine qui ne relève pas des fonds mais des idées. On y sonde ce qui est invisible (une intuition, une manière d'expliquer, une obsession d'enfance) avec les instruments du cartographe : la courbe de niveau, la sonde chiffrée, la rose des vents, l'échelle graduée. La tendresse vient du sujet, la rigueur vient du trait. Chaque relevé doit sembler le fruit d'heures de travail patient, refait jusqu'à ce que plus rien ne tremble.
+
+L'espace est une mer de papier. Le vide domine, crème et calme, et les terres n'apparaissent que là où il y a quelque chose à dire. Autour de chaque terre, des isobathes concentriques respirent vers le large en s'écartant, comme des ondes qui mettraient du temps à se taire. La densité naît à l'intérieur des terres, par accumulation de marques identiques : des points, des hachures, des cercles. Une foule devient lisible parce qu'elle est rangée, avec la minutie d'un maître graveur.
+
+La matière est celle de la plume sur un papier qui a voyagé. Un trait fin et sec, jamais d'aplat lourd ; la couleur des terres vient de hachures serrées. Le grain du papier reste visible, les bords brunissent à peine. Rien n'est vieilli artificiellement : l'usure appartient au support, la netteté au dessin. Chaque ligne est posée avec l'attention de quelqu'un au sommet de son métier.
+
+La couleur est rare et elle code. L'encre bleu-noir porte la terre et le texte. Le bleu marine trace la mer, les routes et la main de celui qui annote. La rouille ne sert qu'au registre et à l'exception : le point qui sort du lot, la marque qui dit « ici ». Il n'y en a jamais plus d'une ou deux par carte, et c'est ce qui leur donne leur poids.
+
+L'échelle joue sur le contraste entre des milliers de petites marques régulières et quelques gestes amples : un titre en capitales d'imprimeur ancien, une route en pointillé qui traverse toute la feuille, une rose des vents. La typographie se fait discrète : des petites capitales pour les noms, une écriture manuscrite pour les notes, trois mots au plus. On voit d'abord la forme générale (un archipel), puis les liens (les routes depuis le port d'attache), puis les détails qui récompensent le regard : une sonde, un point rouille, une échelle qui ne mesure pas des milles. Le tout doit pouvoir être montré comme la preuve d'un savoir-faire, travaillé jusqu'à la dernière ligne.
