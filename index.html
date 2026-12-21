@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Carnet d'exploration de Morgan Guillaudeux : données de santé, données synthétiques, vie privée.">
 <meta name="theme-color" content="#1c2427">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mguillaudeux.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mguillaudeux.github.io/">
+<meta property="og:title" content="Carnet de Morgan Guillaudeux">
+<meta property="og:description" content="Données de santé, données synthétiques, vie privée. Et quelques expéditions : du foot à la craie, des phoques, des Pokémon et un sandwich terrestre.">
+<meta property="og:image" content="https://mguillaudeux.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Couverture du carnet : Morgan Guillaudeux, explorateur de données, protecteur de vie privée">
+<meta name="twitter:card" content="summary_large_image">
 <title>Carnet de Morgan Guillaudeux</title>
 <script>document.documentElement.setAttribute('data-lang', 'fr');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +147,7 @@ h2::after { /* trait de plume sous le titre */
   background: #fbf8f0; padding: 12px 12px 50px; transform: rotate(3deg);
   box-shadow: 0 14px 26px -12px var(--shadow), 0 1px 3px rgba(0, 0, 0, 0.2);
 }
-.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: sepia(0.12) saturate(0.92); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: sepia(0.12) saturate(0.92); }
 .polaroid figcaption { position: absolute; inset: auto 0 12px; text-align: center; font-family: var(--f-hand); font-weight: 500; color: #3a352c; font-size: 1.3rem; }
 .tape { position: absolute; width: 92px; height: 26px; background: var(--tape); box-shadow: 0 1px 2px rgba(60, 40, 10, 0.18); clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%); }
 .polaroid .tape { top: -13px; left: 50%; transform: translateX(-50%) rotate(-4deg); }
@@ -149,17 +160,9 @@ h2::after { /* trait de plume sous le titre */
 .facts dt { font-family: var(--f-label); font-size: 0.95rem; color: var(--rust); line-height: 1.2; }
 .facts dd { margin: 2px 0 0; font-size: 0.98rem; line-height: 1.45; }
 
-/* ---------- terrains explorés ---------- */
-.terrains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.terrain { padding: 2px clamp(16px, 2.4vw, 28px) 4px; }
-.terrain:first-child { padding-left: 0; }
-.terrain + .terrain { border-left: 1px solid rgba(106, 98, 83, 0.35); }
 .hand-kind { font-family: var(--f-hand); font-weight: 500; font-size: 1.25rem; color: var(--sea); line-height: 1.1; }
-.terrain h3, .specimen h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; line-height: 1.12; margin: 4px 0 0; }
+.specimen h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; line-height: 1.12; margin: 4px 0 0; }
 .latin { font-family: var(--f-display); font-style: italic; color: var(--pencil); font-size: 1rem; }
-.terrain ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 1rem; line-height: 1.45; }
-.terrain li { padding-left: 18px; position: relative; }
-.terrain li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border: 1.4px solid var(--sea); transform: rotate(45deg); }
 
 /* ---------- publications : la date dans la marge ---------- */
 .rows { display: grid; gap: clamp(26px, 3.5vw, 36px); }
@@ -204,29 +207,12 @@ h2::after { /* trait de plume sous le titre */
 .specimen .text { padding: 0 6px; }
 .specimen p { margin: 10px 0 0; font-size: 0.99rem; line-height: 1.5; }
 
-/* ---------- expéditions en cours ---------- */
-.expeditions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 3.4vw, 36px) clamp(20px, 3vw, 32px); }
-.expedition { position: relative; transform: rotate(var(--r, -0.5deg)); }
-.expedition:nth-child(2) { --r: 0.6deg; } .expedition:nth-child(3) { --r: 0.4deg; } .expedition:nth-child(4) { --r: -0.7deg; }
-.expedition a {
-  display: flex; flex-direction: column; height: 100%; box-sizing: border-box;
-  background: var(--card); color: var(--ink); text-decoration: none;
-  padding: 22px clamp(18px, 2.4vw, 26px) 18px;
-  box-shadow: 0 12px 20px -14px var(--shadow), 0 1px 3px rgba(0, 0, 0, 0.16);
-  transition: box-shadow 0.15s ease;
-}
-.expedition a:hover, .expedition a:focus-visible { box-shadow: 0 16px 26px -14px var(--shadow), 0 0 0 2px var(--sea); outline: none; }
-.expedition .tape { top: -12px; left: 50%; width: 76px; height: 22px; transform: translateX(-50%) rotate(var(--t, -3deg)); }
-.expedition:nth-child(even) .tape { --t: 4deg; }
-.expedition h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; margin: 4px 0 0; }
-.expedition .hand-kind, .expedition .latin { display: block; }
-.expedition p { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; }
-.expedition .go { margin-top: auto; padding-top: 14px; font-family: var(--f-label); font-size: 1rem; color: var(--sea); }
-.expedition a:hover .go { text-decoration: underline; text-underline-offset: 3px; }
-.stamp {
-  position: absolute; top: 16px; right: 16px; font-family: var(--f-label); font-size: 0.85rem; line-height: 1.3;
-  color: var(--rust); border: 1.5px solid var(--rust); border-radius: 2px; padding: 1px 8px; transform: rotate(5deg);
-}
+/* ---------- expéditions : des lignes, comme les publications ---------- */
+.expe .spot { font-family: var(--f-hand); font-weight: 500; font-size: 1.3rem; line-height: 1.1; color: var(--sea); text-align: right; padding: 6px 4px 0 0; }
+.expe h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.65rem; line-height: 1.15; margin: 0; }
+.expe h3 a { color: var(--ink); text-decoration-color: rgba(31, 85, 102, 0.45); }
+.expe h3 a:hover { color: var(--sea); text-decoration-color: currentColor; }
+.expe p { margin: 6px 0 0; max-width: 62ch; }
 
 /* ---------- fin ---------- */
 .end .content { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 22px 32px; }
@@ -240,6 +226,7 @@ h2::after { /* trait de plume sous le titre */
   box-shadow: 0 6px 12px -6px var(--shadow);
 }
 .cta:hover { background: var(--sea); }
+.side-link { font-family: var(--f-label); font-size: 1rem; }
 .sign { font-family: var(--f-hand); font-weight: 600; font-size: 2rem; color: var(--sea); transform: rotate(-4deg); line-height: 1; }
 .colophon { max-width: 1040px; margin: 20px auto 0; font-family: var(--f-hand); font-size: 1.15rem; color: var(--desk-ink); text-align: right; opacity: 0.8; }
 
@@ -260,14 +247,11 @@ h2::after { /* trait de plume sous le titre */
   .cover .chart { width: 100%; opacity: 0.28; }
   .polaroid { width: min(230px, 76%); }
   .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); border-left: 0; padding-left: 0; border-top: 1px dashed var(--pencil); padding-top: 16px; }
-  .terrains { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .terrain, .terrain:first-child { padding: 0; }
-  .terrain + .terrain { border-left: 0; border-top: 1px solid rgba(106, 98, 83, 0.3); padding-top: 22px; }
+  .expe .spot { text-align: left; padding: 0 0 2px; }
   .year, .talk .when { text-align: left; padding: 0 0 4px; font-size: 1.05rem; }
   .year { font-size: 1.5rem; }
   .talk::after { left: calc(16px - var(--pad) - 18px - 8px); top: 5px; }
   .specimens { grid-template-columns: minmax(0, 1fr); }
-  .expeditions { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 821px) and (max-width: 980px) { .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -314,51 +298,41 @@ h2::after { /* trait de plume sous le titre */
 
   <!-- EXPÉDITIONS -->
   <section class="entry" id="expeditions" aria-labelledby="t-exp">
-    <div class="aside-label" aria-hidden="true"><span><span class="fr">expéditions en cours</span><span class="en">ongoing expeditions</span></span></div>
-    <div class="content">
-      <h2 id="t-exp"><span class="fr">Mes expéditions</span><span class="en">My expeditions</span></h2>
-      <ul class="expeditions">
-      <li class="expedition">
-        <a href="https://mguillaudeux.github.io/tableau-noir/">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="hand-kind"><span class="fr">au bord du terrain</span><span class="en">on the touchline</span></span>
-          <h3>Tableau noir</h3>
-          <span class="latin">Creta tactica</span>
+    <div class="rows-wrap">
+      <div class="head">
+        <div class="aside-label" aria-hidden="true"><span><span class="fr">expéditions en cours</span><span class="en">ongoing expeditions</span></span></div>
+        <h2 id="t-exp"><span class="fr">Mes expéditions</span><span class="en">My expeditions</span></h2>
+      </div>
+      <div class="rows">
+      <article class="row expe">
+        <div class="spot"><span class="fr">au bord du terrain</span><span class="en">on the touchline</span></div>
+        <div>
+          <h3><a href="https://mguillaudeux.github.io/tableau-noir/">Tableau noir <span aria-hidden="true">↗</span></a></h3>
           <p><span class="fr">L'analyse tactique du foot, à la craie. Chaque enquête part d'une question de fan et y répond avec des données ouvertes.</span><span class="en">Football tactics, in chalk. Each investigation starts from a fan's question and answers it with open data.</span></p>
-          <span class="go"><span class="fr">Ouvrir le tableau</span><span class="en">Open the board</span> <span aria-hidden="true">↗</span></span>
-        </a>
-      </li>
-      <li class="expedition">
-        <a href="https://mguillaudeux.github.io/re-identify-me">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="hand-kind"><span class="fr">sur la banquise</span><span class="en">on the ice floe</span></span>
-          <h3>Re-identify me!</h3>
-          <span class="latin">Phoca revelata</span>
+        </div>
+      </article>
+      <article class="row expe">
+        <div class="spot"><span class="fr">sur la banquise</span><span class="en">on the ice floe</span></div>
+        <div>
+          <h3><a href="https://mguillaudeux.github.io/re-identify-me">Re-identify me! <span aria-hidden="true">↗</span></a></h3>
           <p><span class="fr">Un jeu d'enquête sur une colonie de phoques (fictive) : pourquoi retirer le nom ne suffit pas à rendre anonyme.</span><span class="en">An investigation game on a (fictional) seal colony: why removing a name isn't enough to make data anonymous.</span></p>
-          <span class="go"><span class="fr">Mener l'enquête</span><span class="en">Start the investigation</span> <span aria-hidden="true">↗</span></span>
-        </a>
-      </li>
-      <li class="expedition">
-        <a href="https://mguillaudeux.github.io/find-your-earth-sandwich-bro/">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="hand-kind"><span class="fr">aux antipodes</span><span class="en">at the antipodes</span></span>
-          <h3>Find your earth sandwich bro</h3>
-          <span class="latin">Panis antipodalis</span>
-          <p><span class="fr">Pose une tranche de pain face contre terre : le site trouve où, de l'autre côté de la planète, ton <i>sandwich bro</i> doit poser la sienne.</span><span class="en">Lay a slice of bread face down: the site finds where, on the other side of the planet, your <i>sandwich bro</i> must lay theirs.</span></p>
-          <span class="go"><span class="fr">Faire le sandwich</span><span class="en">Make the sandwich</span> <span aria-hidden="true">↗</span></span>
-        </a>
-      </li>
-      <li class="expedition">
-        <a href="https://mguillaudeux.github.io/synthedex/">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="hand-kind"><span class="fr">au laboratoire</span><span class="en">in the lab</span></span>
-          <h3>Synthédex</h3>
-          <span class="latin">Simulacrum catalogi</span>
+        </div>
+      </article>
+      <article class="row expe">
+        <div class="spot"><span class="fr">au laboratoire</span><span class="en">in the lab</span></div>
+        <div>
+          <h3><a href="https://mguillaudeux.github.io/synthedex/">Synthédex <span aria-hidden="true">↗</span></a></h3>
           <p><span class="fr">Un Pokédex synthétique en trois actes : des chimères de Pokémon peuvent-elles être fidèles à la cohorte sans trahir les vrais ?</span><span class="en">A synthetic Pokédex in three acts: can Pokémon chimeras stay true to the cohort without betraying the real ones?</span></p>
-          <span class="go"><span class="fr">Entrer dans le Parc Safari</span><span class="en">Enter the Safari Zone</span> <span aria-hidden="true">↗</span></span>
-        </a>
-      </li>
-      </ul>
+        </div>
+      </article>
+      <article class="row expe">
+        <div class="spot"><span class="fr">aux antipodes</span><span class="en">at the antipodes</span></div>
+        <div>
+          <h3><a href="https://mguillaudeux.github.io/find-your-earth-sandwich-bro/">Find your earth sandwich bro <span aria-hidden="true">↗</span></a></h3>
+          <p><span class="fr">Pose une tranche de pain face contre terre : le site trouve où, de l'autre côté de la planète, ton <i>sandwich bro</i> doit poser la sienne.</span><span class="en">Lay a slice of bread face down: the site finds where, on the other side of the planet, your <i>sandwich bro</i> must lay theirs.</span></p>
+        </div>
+      </article>
+      </div>
     </div>
   </section>
 
@@ -370,59 +344,20 @@ h2::after { /* trait de plume sous le titre */
       <div class="about">
         <div>
           <p class="fr lead">Si je devais choisir un animal totem, ce serait la pieuvre. C'est l'emblème officieux de mon école d'ingé (ceux qui savent, savent), celui de la première entreprise où j'ai travaillé, et elle est devenue une star des côtes bretonnes.</p>
-          <p class="fr">Comme elle, je suis polyvalent et touche-à-tout : j'aime explorer les données, transmettre et vulgariser, et partager mes trouvailles bien au-delà de mon bureau. En revanche, je n'ai ni la prétention d'avoir neuf cerveaux, ni trois cœurs (en témoigne mon allure en course à pied), ni la capacité de me gratter le dos avec un orteil.</p>
+          <p class="fr">Comme elle, je suis touche-à-tout : j'aime fouiller dans les données, et plus encore raconter ce que j'y ai trouvé, bien au-delà de mon bureau. En revanche, je n'ai ni la prétention d'avoir neuf cerveaux, ni trois cœurs (en témoigne mon allure en course à pied), ni la capacité de me gratter le dos avec un orteil.</p>
           <p class="fr">Au quotidien, je change volontiers de casquette : data science, protection des données en tant que DPO et accompagnement de nos clients. Est-ce qu'elle sait faire ça, la pieuvre ? Je crois pas, non !</p>
           <p class="fr">Le reste du temps, je jardine (un peu), je cuisine (souvent trop épicé) et je m'occupe de mes deux Pokémon à la maison.</p>
           <p class="en lead">If I had to pick a spirit animal, it would be the octopus. It is the unofficial emblem of my engineering school (those who know, know), the emblem of the first company I worked for, and it has become a star of the Breton coast.</p>
-          <p class="en">Like the octopus, I am versatile and curious about everything: I love exploring data, teaching and explaining, and sharing what I find well beyond my desk. That said, I don't claim to have nine brains, nor three hearts (my running pace is proof), nor the ability to scratch my back with a toe.</p>
+          <p class="en">Like the octopus, I dabble in everything: I love digging into data, and even more telling people what I found there, well beyond my desk. That said, I don't claim to have nine brains, nor three hearts (my running pace is proof), nor the ability to scratch my back with a toe.</p>
           <p class="en">Day to day I happily switch hats: data science, data protection as a DPO, and helping our customers succeed. Can an octopus do that? I don't think so!</p>
           <p class="en">The rest of the time I garden (a bit), cook (usually too spicy) and look after the two Pokémon I have at home.</p>
         </div>
         <dl class="facts">
           <div><dt><span class="fr">Formation</span><span class="en">Training</span></dt><dd><span class="fr">Ingénieur agronome, master de maths appliquées, licence de biologie</span><span class="en">Agronomy engineering degree, MSc in applied maths, BSc in biology</span></dd></div>
           <div><dt><span class="fr">Depuis 2019</span><span class="en">Since 2019</span></dt><dd><span class="fr">Chez Octopize : data scientist, puis Head of Data Science, DPO et Customer Success Manager</span><span class="en">At Octopize: data scientist, then Head of Data Science, DPO and Customer Success Manager</span></dd></div>
+          <div><dt><span class="fr">Outils</span><span class="en">Tools</span></dt><dd>Python, R, SQL</dd></div>
           <div><dt><span class="fr">Langues</span><span class="en">Languages</span></dt><dd><span class="fr">Français, anglais, un peu d'espagnol</span><span class="en">French, English, some Spanish</span></dd></div>
         </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- TERRAINS -->
-  <section class="entry" aria-labelledby="t-terrains">
-    <div class="aside-label" aria-hidden="true"><span><span class="fr">cartographie</span><span class="en">cartography</span></span></div>
-    <div class="content">
-      <h2 id="t-terrains"><span class="fr">Terrains explorés</span><span class="en">Charted territories</span></h2>
-      <div class="terrains">
-        <article class="terrain">
-          <div class="hand-kind"><span class="fr">terre ferme</span><span class="en">mainland</span></div>
-          <h3><span class="fr">Données biomédicales</span><span class="en">Biomedical data</span></h3>
-          <div class="latin">Analytica biomedica</div>
-          <ul>
-            <li><span class="fr">Statistiques et machine learning en Python et R</span><span class="en">Statistics and machine learning in Python and R</span></li>
-            <li><span class="fr">Réduction de dimension, analyses multivariées</span><span class="en">Dimensionality reduction, multivariate analysis</span></li>
-            <li><span class="fr">Cohortes, essais cliniques, génomique</span><span class="en">Cohorts, clinical trials, genomics</span></li>
-          </ul>
-        </article>
-        <article class="terrain">
-          <div class="hand-kind"><span class="fr">eaux protégées</span><span class="en">protected waters</span></div>
-          <h3><span class="fr">Vie privée &amp; conformité</span><span class="en">Privacy &amp; compliance</span></h3>
-          <div class="latin">Custos secreti</div>
-          <ul>
-            <li><span class="fr">Données synthétiques et anonymisation</span><span class="en">Synthetic data and anonymisation</span></li>
-            <li><span class="fr">Métriques d'utilité et de confidentialité</span><span class="en">Utility and privacy metrics</span></li>
-            <li><span class="fr">DPO : RGPD, analyses d'impact, échanges avec la CNIL</span><span class="en">DPO: GDPR, impact assessments, work with the CNIL</span></li>
-          </ul>
-        </article>
-        <article class="terrain">
-          <div class="hand-kind"><span class="fr">ports d'escale</span><span class="en">ports of call</span></div>
-          <h3><span class="fr">Transmettre</span><span class="en">Passing it on</span></h3>
-          <div class="latin">Octopus pedagogicus</div>
-          <ul>
-            <li><span class="fr">Conférences en France et à l'étranger</span><span class="en">Talks in France and abroad</span></li>
-            <li><span class="fr">Accompagnement client et avant-vente</span><span class="en">Customer success and pre-sales</span></li>
-            <li><span class="fr">Management et formation d'équipe</span><span class="en">Team leadership and training</span></li>
-          </ul>
-        </article>
       </div>
     </div>
   </section>
@@ -448,7 +383,7 @@ h2::after { /* trait de plume sous le titre */
           <div>
             <h3><a href="https://www.nature.com/articles/s41746-023-00771-5">Patient-centric synthetic data generation, no reason to risk re-identification in biomedical data analysis</a></h3>
             <div class="meta">npj Digital Medicine <span class="stamp"><span class="fr">premier auteur</span><span class="en">first author</span></span></div>
-            <p><span class="fr">La méthode Avatar : des données synthétiques centrées sur le patient, qui gardent la richesse statistique des données réelles sans risque de ré-identification.</span><span class="en">The Avatar method: patient-centric synthetic data that keeps the statistical richness of real data without re-identification risk.</span></p>
+            <p><span class="fr">Mon article de premier auteur : la méthode Avatar fabrique un patient synthétique pour chaque patient réel, et on mesure le risque de ré-identification au lieu de le supposer nul.</span><span class="en">My first-author paper: the Avatar method builds one synthetic patient for each real one, and measures the re-identification risk instead of assuming it is zero.</span></p>
           </div>
         </article>
         <article class="row pub">
@@ -598,6 +533,7 @@ h2::after { /* trait de plume sous le titre */
       </div>
       <div class="sign-off">
         <a class="cta" href="https://www.linkedin.com/in/morgan-g-331275173"><span class="fr">M'écrire sur LinkedIn</span><span class="en">Message me on LinkedIn</span> <span aria-hidden="true">↗</span></a>
+        <a class="side-link" href="https://github.com/mguillaudeux"><span class="fr">ou fouiller mes repos sur GitHub</span><span class="en">or dig through my repos on GitHub</span> <span aria-hidden="true">↗</span></a>
         <span class="sign">Morgan</span>
       </div>
     </div>
