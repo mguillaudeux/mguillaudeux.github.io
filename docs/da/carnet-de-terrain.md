@@ -1,8 +1,8 @@
-# Encre voyageuse
+# Carnet de terrain
 
 > La direction artistique du carnet de Morgan Guillaudeux (`mguillaudeux.github.io`) et de la bannière de son profil GitHub : un carnet d'explorateur qui a beaucoup voyagé, tenu proprement par quelqu'un qui aime expliquer ce qu'il a trouvé.
 
-![Planche de la DA Encre voyageuse](planche-encre-voyageuse.png)
+![Planche de la DA Carnet de terrain](planche-carnet-de-terrain.png)
 
 ## Le manifeste
 
