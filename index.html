@@ -208,6 +208,7 @@ h2::after { /* trait de plume sous le titre */
 .specimen p { margin: 10px 0 0; font-size: 0.99rem; line-height: 1.5; }
 
 /* ---------- expéditions : des lignes, comme les publications ---------- */
+.exp-lede { margin: -6px 0 26px; max-width: 62ch; font-family: var(--f-hand); font-weight: 500; font-size: 1.35rem; line-height: 1.35; color: var(--pencil); }
 .expe .spot { font-family: var(--f-hand); font-weight: 500; font-size: 1.3rem; line-height: 1.1; color: var(--sea); text-align: right; padding: 6px 4px 0 0; }
 .expe h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.65rem; line-height: 1.15; margin: 0; }
 .expe h3 a { color: var(--ink); text-decoration-color: rgba(31, 85, 102, 0.45); }
@@ -303,33 +304,34 @@ h2::after { /* trait de plume sous le titre */
         <div class="aside-label" aria-hidden="true"><span><span class="fr">expéditions en cours</span><span class="en">ongoing expeditions</span></span></div>
         <h2 id="t-exp"><span class="fr">Mes expéditions</span><span class="en">My expeditions</span></h2>
       </div>
+      <div class="row"><div></div><p class="exp-lede"><span class="fr">Le principe : prendre une notion de stats ou de vie privée, et l'expliquer à travers une chose que j'aime. Mes références ne parlent pas à tout le monde, mais c'est mon carnet.</span><span class="en">The idea: take a statistics or privacy concept and explain it through something I love. My references won't speak to everyone, but it's my notebook.</span></p></div>
       <div class="rows">
       <article class="row expe">
         <div class="spot"><span class="fr">au bord du terrain</span><span class="en">on the touchline</span></div>
         <div>
           <h3><a href="https://mguillaudeux.github.io/tableau-noir/">Tableau noir <span aria-hidden="true">↗</span></a></h3>
-          <p><span class="fr">L'analyse tactique du foot, à la craie. Chaque enquête part d'une question de fan et y répond avec des données ouvertes.</span><span class="en">Football tactics, in chalk. Each investigation starts from a fan's question and answers it with open data.</span></p>
+          <p><span class="fr">Le foot, à la craie. J'aime le sport, et encore plus comprendre ce qui se passe derrière un match : chaque enquête part d'une question de fan et y répond avec des données ouvertes.</span><span class="en">Football, in chalk. I love sport, and even more understanding what happens behind a match: each investigation starts from a fan's question and answers it with open data.</span></p>
         </div>
       </article>
       <article class="row expe">
         <div class="spot"><span class="fr">sur la banquise</span><span class="en">on the ice floe</span></div>
         <div>
           <h3><a href="https://mguillaudeux.github.io/re-identify-me">Re-identify me! <span aria-hidden="true">↗</span></a></h3>
-          <p><span class="fr">Un jeu d'enquête sur une colonie de phoques (fictive) : pourquoi retirer le nom ne suffit pas à rendre anonyme.</span><span class="en">An investigation game on a (fictional) seal colony: why removing a name isn't enough to make data anonymous.</span></p>
+          <p><span class="fr">En rendez-vous client, pour expliquer le risque de ré-identification, je sors souvent la métaphore du « Qui est-ce ? ». J'en ai fait un jeu d'enquête. Pourquoi des phoques ? Je suis breton pur beurre, et des phoques, on ne risque de vexer personne.</span><span class="en">In customer meetings, Guess Who? is my go-to metaphor for re-identification risk. I turned it into an investigation game. Why seals? I'm Breton through and through, and seals won't offend anyone.</span></p>
         </div>
       </article>
       <article class="row expe">
         <div class="spot"><span class="fr">au laboratoire</span><span class="en">in the lab</span></div>
         <div>
           <h3><a href="https://mguillaudeux.github.io/synthedex/">Synthédex <span aria-hidden="true">↗</span></a></h3>
-          <p><span class="fr">Un Pokédex synthétique en trois actes : des chimères de Pokémon peuvent-elles être fidèles à la cohorte sans trahir les vrais ?</span><span class="en">A synthetic Pokédex in three acts: can Pokémon chimeras stay true to the cohort without betraying the real ones?</span></p>
+          <p><span class="fr">Les données synthétiques, expliquées avec un jeu qui m'accompagne depuis longtemps. En trois actes : des chimères de Pokémon peuvent-elles ressembler à la cohorte sans trahir les vrais ?</span><span class="en">Synthetic data, explained with a game that has been with me for a long time. In three acts: can Pokémon chimeras look like the cohort without betraying the real ones?</span></p>
         </div>
       </article>
       <article class="row expe">
         <div class="spot"><span class="fr">aux antipodes</span><span class="en">at the antipodes</span></div>
         <div>
           <h3><a href="https://mguillaudeux.github.io/find-your-earth-sandwich-bro/">Find your earth sandwich bro <span aria-hidden="true">↗</span></a></h3>
-          <p><span class="fr">Pose une tranche de pain face contre terre : le site trouve où, de l'autre côté de la planète, ton <i>sandwich bro</i> doit poser la sienne.</span><span class="en">Lay a slice of bread face down: the site finds where, on the other side of the planet, your <i>sandwich bro</i> must lay theirs.</span></p>
+          <p><span class="fr">Totalement inutile, et c'est voulu. Pose une tranche de pain face contre terre : le site trouve où, de l'autre côté de la planète, ton <i>sandwich bro</i> doit poser la sienne.</span><span class="en">Completely useless, on purpose. Lay a slice of bread face down: the site finds where, on the other side of the planet, your <i>sandwich bro</i> must lay theirs.</span></p>
         </div>
       </article>
       </div>
@@ -344,13 +346,15 @@ h2::after { /* trait de plume sous le titre */
       <div class="about">
         <div>
           <p class="fr lead">Si je devais choisir un animal totem, ce serait la pieuvre. C'est l'emblème officieux de mon école d'ingé (ceux qui savent, savent), celui de la première entreprise où j'ai travaillé, et elle est devenue une star des côtes bretonnes.</p>
-          <p class="fr">Comme elle, je suis touche-à-tout : j'aime fouiller dans les données, et plus encore raconter ce que j'y ai trouvé, bien au-delà de mon bureau. En revanche, je n'ai ni la prétention d'avoir neuf cerveaux, ni trois cœurs (en témoigne mon allure en course à pied), ni la capacité de me gratter le dos avec un orteil.</p>
-          <p class="fr">Au quotidien, je change volontiers de casquette : data science, protection des données en tant que DPO et accompagnement de nos clients. Est-ce qu'elle sait faire ça, la pieuvre ? Je crois pas, non !</p>
-          <p class="fr">Le reste du temps, je jardine (un peu), je cuisine (souvent trop épicé) et je m'occupe de mes deux Pokémon à la maison.</p>
+          <p class="fr">Comme elle, je suis touche-à-tout. En revanche, je n'ai ni la prétention d'avoir neuf cerveaux, ni trois cœurs (en témoigne mon allure en course à pied), ni la capacité de me gratter le dos avec un orteil.</p>
+          <p class="fr">Je suis data scientist de formation, mais moins geek que beaucoup de collègues. Ce qui m'intéresse, c'est de comprendre ce qui se passe derrière une analyse, surtout quand elle porte sur du vivant : la biologie, je la comprends bien, alors les stats appliquées à la bio me parlent tout de suite. Mon point fort, c'est de l'expliquer avec un exemple simple, pour que les chiffres veuillent enfin dire quelque chose. Le code, je le vois comme un moyen. Pour combler mes lacunes, je m'appuie en partie sur Claude, et je n'en ai pas honte.</p>
+          <p class="fr">Au quotidien, je change volontiers de casquette : data science, protection des données en tant que DPO, et pas mal de rendez-vous clients, parce que j'aime ça. Est-ce qu'elle sait faire ça, la pieuvre ? Je crois pas, non !</p>
+          <p class="fr">Le reste du temps, je plonge, je jardine (un peu), je cuisine (souvent trop épicé), je lis des mangas et je m'occupe de mes deux Pokémon à la maison.</p>
           <p class="en lead">If I had to pick a spirit animal, it would be the octopus. It is the unofficial emblem of my engineering school (those who know, know), the emblem of the first company I worked for, and it has become a star of the Breton coast.</p>
-          <p class="en">Like the octopus, I dabble in everything: I love digging into data, and even more telling people what I found there, well beyond my desk. That said, I don't claim to have nine brains, nor three hearts (my running pace is proof), nor the ability to scratch my back with a toe.</p>
-          <p class="en">Day to day I happily switch hats: data science, data protection as a DPO, and helping our customers succeed. Can an octopus do that? I don't think so!</p>
-          <p class="en">The rest of the time I garden (a bit), cook (usually too spicy) and look after the two Pokémon I have at home.</p>
+          <p class="en">Like the octopus, I dabble in everything. That said, I don't claim to have nine brains, nor three hearts (my running pace is proof), nor the ability to scratch my back with a toe.</p>
+          <p class="en">I'm a data scientist by training, but less of a geek than many of my peers. What I enjoy is understanding what happens behind an analysis, especially when it's about living things: I know my biology, so statistics applied to it click right away. My strength is explaining it with a simple example, so the numbers finally mean something. Code is a means to an end for me. I lean partly on Claude to fill my gaps, and I'm not ashamed of it.</p>
+          <p class="en">Day to day I happily switch hats: data science, data protection as a DPO, and plenty of customer meetings, because I enjoy them. Can an octopus do that? I don't think so!</p>
+          <p class="en">The rest of the time I dive, garden (a bit), cook (usually too spicy), read manga and look after the two Pokémon I have at home.</p>
         </div>
         <dl class="facts">
           <div><dt><span class="fr">Formation</span><span class="en">Training</span></dt><dd><span class="fr">Ingénieur agronome, master de maths appliquées, licence de biologie</span><span class="en">Agronomy engineering degree, MSc in applied maths, BSc in biology</span></dd></div>
@@ -497,7 +501,7 @@ h2::after { /* trait de plume sous le titre */
           <div class="hand-kind"><span class="fr">équipe de la maison</span><span class="en">home team</span></div>
           <h3><span class="fr">Milobellus &amp; Métalosse</span><span class="en">Milotic &amp; Metagross</span></h3>
           <div class="latin">Monstrum pocketis</div>
-          <p><span class="fr">Mes Pokémon à moi. Et à la maison, il y a Bulbizarre et Gobou.</span><span class="en">My own Pokémon. And at home, there are Bulbasaur and Mudkip.</span></p>
+          <p><span class="fr">Mes Pokémon préférés. À la maison, on a aussi un Bulbizarre et un Gobou, mais ça, c'est une autre histoire.</span><span class="en">My favourite Pokémon. At home there's also a Bulbasaur and a Mudkip, but that's another story.</span></p>
         </div>
       </article>
       <article class="specimen">
@@ -507,7 +511,7 @@ h2::after { /* trait de plume sous le titre */
           <div class="hand-kind"><span class="fr">sur la table de nuit</span><span class="en">on the nightstand</span></div>
           <h3><span class="fr">L'Attaque des Titans</span><span class="en">Attack on Titan</span></h3>
           <div class="latin">Gigantus colossus</div>
-          <p><span class="fr">Côté manga. Côté romans, beaucoup de fantasy et de SF.</span><span class="en">On the manga side. On the novel side, plenty of fantasy and sci-fi.</span></p>
+          <p><span class="fr">Côté manga. Côté romans et films, de la fantasy, Tolkien en tête.</span><span class="en">On the manga side. For books and films, fantasy, with Tolkien first in line.</span></p>
         </div>
       </article>
       <article class="specimen">
