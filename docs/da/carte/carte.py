@@ -17,11 +17,11 @@ INK, SEA, RUST, PENCIL = hexc("1d2b30"), hexc("1f5566"), hexc("a4461f"), hexc("6
 
 T = {
   "fr": dict(title="Carte des expéditions", sub="relevée à Rennes, décembre 2026", port="port d'attache",
-             a=("au bord du terrain", "Tableau noir"), b=("sur la banquise", "Re-identify me!"),
+             a=("au bord du terrain", "Tableau noir"), b=("au pied du phare", "Re-identify me!"),
              c=("au laboratoire", "Synthédex"), d=("aux antipodes", "Find your earth sandwich bro"),
              scale="1 métaphore", north="N", seal="démasqué"),
   "en": dict(title="Chart of expeditions", sub="surveyed in Rennes, December 2026", port="home port",
-             a=("on the touchline", "Tableau noir"), b=("on the ice floe", "Re-identify me!"),
+             a=("on the touchline", "Tableau noir"), b=("below the lighthouse", "Re-identify me!"),
              c=("in the lab", "Synthédex"), d=("at the antipodes", "Find your earth sandwich bro"),
              scale="1 metaphor", north="N", seal="unmasked"),
 }[LANG]
@@ -147,20 +147,29 @@ for p in seq[:-1]:
 cx.restore()
 islands["a"] = (A, pa)
 
-# ---------- B · Re-identify me! : une banquise et sa colonie ----------
+# ---------- B · Re-identify me! : un îlot breton, son phare et sa colonie ----------
 B = (1810, 455)
-rb = random.Random(5); pb = []
-for i in range(15):
-    t = 2*math.pi*i/15 + rb.uniform(-.08, .08); r = 255 * rb.uniform(.78, 1.05)
-    pb.append((B[0] + r*math.cos(t), B[1] + r*.78*math.sin(t)))
-isobaths(pb, B); fill(pb, hexc("fbf7ee")); coast(pb, 2.2)
-# fissures de la glace
-cx.save(); path(pb); cx.clip(); cx.set_line_width(0.8); col(INK[:3]+(.35,))
-for s in range(5):
-    x, y = B[0] + rb.uniform(-180, 180), B[1] + rb.uniform(-120, 120); cx.move_to(x, y)
-    for _ in range(4): x += rb.uniform(-45, 45); y += rb.uniform(-30, 30); cx.line_to(x, y)
+pb = blob(*B, 262, 29, amp=.12)
+isobaths(pb, B); fill(pb, LAND); hatch(pb, 40, 8, .16); coast(pb)
+# le phare, à la pointe ouest
+LH = (B[0] - 172, B[1] + 62)
+def lighthouse(x, y, h=120):
+    wb, wt = 17, 10
+    cx.move_to(x - wb - 14, y); cx.line_to(x + wb + 14, y); cx.set_line_width(2); col(INK); cx.stroke()   # rocher
+    cx.move_to(x - wb, y); cx.line_to(x - wt, y - h); cx.line_to(x + wt, y - h); cx.line_to(x + wb, y); cx.close_path()
+    col(CARD); cx.fill_preserve(); col(INK); cx.set_line_width(2); cx.stroke()
+    for f0, f1 in ((.18, .36), (.56, .74)):                                # bandes
+        a0, a1 = wb + (wt - wb)*f0, wb + (wt - wb)*f1
+        cx.move_to(x - a0, y - h*f0); cx.line_to(x - a1, y - h*f1); cx.line_to(x + a1, y - h*f1); cx.line_to(x + a0, y - h*f0); cx.close_path()
+        col(INK); cx.fill()
+    cx.rectangle(x - wt - 5, y - h - 4, 2*wt + 10, 4); col(INK); cx.fill()   # galerie
+    cx.rectangle(x - 7, y - h - 20, 14, 16); col(CARD); cx.fill_preserve(); col(INK); cx.set_line_width(1.8); cx.stroke()
+    cx.move_to(x - 10, y - h - 20); cx.line_to(x, y - h - 32); cx.line_to(x + 10, y - h - 20); cx.close_path(); col(INK); cx.fill()
+    cx.set_line_width(1.3); col(SEA)                                         # faisceau
+    for ang in (-150, -165, 180, 165):
+        a = math.radians(ang); cx.move_to(x + 16*math.cos(a), y - h - 12 + 16*math.sin(a)); cx.line_to(x + 44*math.cos(a), y - h - 12 + 44*math.sin(a))
     cx.stroke()
-cx.restore()
+lighthouse(*LH)
 # la colonie : des phoques rangés, tous pareils, sauf un
 seals = []; rs = random.Random(9)
 for row in range(-5, 6):
@@ -168,7 +177,7 @@ for row in range(-5, 6):
         x = B[0] + c*20 + (row % 2)*10 + rs.uniform(-2, 2); y = B[1] + row*21 + rs.uniform(-2, 2)
         inside = True
         cx.new_path(); path(scale_pts(pb, B, .86)); ok = cx.in_fill(x, y); cx.new_path()
-        if ok: seals.append((x, y))
+        if ok and x > LH[0] + 62: seals.append((x, y))
 odd = min(seals, key=lambda p: (p[0]-(B[0]+64))**2 + (p[1]-(B[1]-40))**2)
 font("Caveat", 34*K); _xb, _yb, _w, _h, _xa, _ya = cx.text_extents(T["seal"])
 LBL = (odd[0] + 26 - 8, odd[1] - 22 + _yb - 8, _w + 16, _h + 16)
